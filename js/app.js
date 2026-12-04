@@ -96,16 +96,23 @@ const ARROW_L = `<svg ${SVG} width="32" height="32"><path d="M15 5l-7 7 7 7"/></
 const ARROW_R = `<svg ${SVG} width="32" height="32"><path d="M9 5l7 7-7 7"/></svg>`;
 
 function speechLine(i, R) {
-  return LINES[i].map((p, j) => {
-    if (typeof p === "string") return p;
-    if (typeof p === "function") return p(R);
+  const out = [];
+  LINES[i].forEach((p, j) => {
+    if (typeof p === "string") {
+      // closing punctuation is glued to the box before it, so the two wrap as one and the period never sits alone on a line
+      if (/^[.,!?]+$/.test(p) && out.length) out.push(`<span class="nw">${out.pop()}${p}</span>`);
+      else out.push(p);
+      return;
+    }
+    if (typeof p === "function") { out.push(p(R)); return; }
     const it = R[p.s], k = `${i}-${j}`;
     let w = p.s === "animal" ? it.plural : it.word;
     if (p.cap) w = cap(w);
-    return st.show.has(k)
+    out.push(st.show.has(k)
       ? `<button class="slot word c-${p.s}" data-k="${k}">${w}</button>`
-      : `<button class="slot img c-${p.s}" data-k="${k}">${pic(TYPE[p.s], it)}</button>`;
-  }).join("");
+      : `<button class="slot img c-${p.s}" data-k="${k}">${pic(TYPE[p.s], it)}</button>`);
+  });
+  return out.join("");
 }
 
 // One line of the speech per page, with back/next arrows at the bottom right

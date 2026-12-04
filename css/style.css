@@ -67,6 +67,7 @@ h2 { margin:24px 0 20px; font-size:32px; line-height:40px; font-weight:500; colo
 /* Script text scales with the screen: limited by width and by height so a whole sentence fits on one page */
 .script { flex:1; min-height:0; overflow-y:auto; scrollbar-width:none; font-size:clamp(32px, min(6vw, 7.8vh), 96px); }
 .script p { margin:0; font-family:var(--font-display); font-weight:600; line-height:2.1em; color:var(--text-primary); }
+.nw { white-space:nowrap; }
 .slot { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; height:1.8em; margin:0 .08em; padding:0;
   line-height:1.2; background:var(--surface-card); border:3px solid var(--c5); border-radius:var(--r-md);
   font-family:var(--font-card); font-size:inherit; font-weight:700; color:var(--c9); }
