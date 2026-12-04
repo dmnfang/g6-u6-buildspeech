@@ -133,6 +133,8 @@ function flipAll() {
   render();
 }
 
+const HOME_ICON = `<svg ${SVG} width="22" height="22" stroke-width="2.5"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>`;
+
 // Full screen (hidden where the browser doesn't support it)
 const root = document.documentElement;
 const FS_OK = !!(root.requestFullscreen || root.webkitRequestFullscreen);
@@ -153,7 +155,10 @@ function render() {
     : `<div class="name">${a.word}</div>`;
   $("#app").innerHTML = `
     <header>
-      <h1>Save the animals</h1>
+      <div class="head-left">
+        <a class="btn icon" href="https://dmnfang.github.io/unit-corner/#g6-u6" aria-label="Unit Corner" title="Unit Corner">${HOME_ICON}</a>
+        <h1>Save the animals</h1>
+      </div>
       <div class="nav">
         ${sp ? `<button class="btn" data-a="flip">Flip all</button>` : ""}
         <button class="btn" data-a="redo">Redo quiz</button>

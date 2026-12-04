@@ -6,6 +6,8 @@
 
 header { display:flex; align-items:center; justify-content:space-between; height:40px; flex-shrink:0; }
 h1 { font-family:var(--font-display); font-size:32px; font-weight:600; color:var(--text-primary); }
+.head-left { display:flex; align-items:center; gap:12px; min-width:0; }
+a.btn { text-decoration:none; }
 .nav { display:flex; align-items:center; gap:8px; }
 
 .btn { height:40px; padding:0 20px; border-radius:var(--r-md); background:var(--surface-panel); color:var(--text-secondary);
